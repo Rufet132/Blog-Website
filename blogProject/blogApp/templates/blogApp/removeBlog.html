@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block style %}
+<style>
+
+    body {
+        background-color: var(--background-color);
+    }
+
+    .form-container {
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 40px;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-title {
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+
+    .btn-danger {
+        background-color: #e74c3c;
+        border-color: #e74c3c;
+        width: 100%;
+        font-weight: 600;
+        padding: 10px;
+        margin-top: 20px;
+    }
+
+    .btn-danger:hover {
+        background-color: #c0392b;
+        border-color: #c0392b;
+    }
+    
+    .form-label {
+        font-weight: 500;
+        color: var(--secondary-color);
+    }
+</style>
+{% endblock style %}
+
+{% block content %}
+<div class="container form-container">
+    <h2 class="form-title">Delete a Blog Post</h2>
+    <form action="" method="POST" class="row g-3">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="titleInput" class="form-label">Blog Title</label>
+            <input type="text" class="form-control" id="titleInput" name="blogTitle" required>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-danger">Delete Blog</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

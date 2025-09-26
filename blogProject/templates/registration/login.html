@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block style %}
+<style>
+
+    .form-container {
+        max-width: 450px;
+        width: 100%;
+        margin: 50px auto; 
+        padding: 40px;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-title {
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+
+
+    .error-message {
+        color: #e74c3c;
+        background-color: #fce8e8;
+        border: 1px solid #e74c3c;
+        padding: 10px;
+        border-radius: 5px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .btn-primary {
+        background-color: var(--accent-color);
+        border-color: var(--accent-color);
+        width: 100%;
+        font-weight: 600;
+        padding: 12px;
+        margin-top: 20px;
+    }
+
+    .btn-primary:hover {
+        background-color: #2980b9;
+        border-color: #2980b9;
+    }
+
+    form p {
+        margin-bottom: 15px;
+    }
+    form p label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+        color: var(--secondary-color);
+    }
+    form input[type="text"],
+    form input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ced4da;
+        border-radius: 5px;
+    }
+    .btn-danger:hover {
+        background-color: #c0392b;
+        border-color: #c0392b;
+    }
+</style>
+{% endblock style %}
+
+{% block content %}
+<div class="container">
+    <div class="form-container">
+        {% if user.is_authenticated %}
+            <h4 class="form-title">You are already logged in, {{ user.username }}</h4>
+            <form id="logout-form" method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Logout</button>
+            </form>
+        {% else %}
+            <h2 class="form-title">Login to your account</h2>
+            {% if form.errors %}
+                <div class="error-message">
+                    <p>Your username and password didn't match. Please try again.</p>
+                </div>
+            {% endif %}
+            <form action="{% url 'login' %}" method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

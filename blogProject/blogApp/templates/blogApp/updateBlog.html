@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block style %}
+<style>
+    body {
+        background-color: var(--background-color);
+    }
+
+    .form-container {
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 40px;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-title {
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+
+    .btn-primary {
+        background-color: var(--accent-color);
+        border-color: var(--accent-color);
+        width: 100%;
+        font-weight: 600;
+        padding: 10px;
+        margin-top: 20px;
+    }
+
+    .btn-primary:hover {
+        background-color: #2980b9;
+        border-color: #2980b9;
+    }
+    
+    .form-label {
+        font-weight: 500;
+        color: var(--secondary-color);
+    }
+</style>
+{% endblock style %}
+
+
+{% block content %}
+<div class="container form-container">
+    <h2 class="form-title">Update your blog content</h2>
+    <form action="" method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="textareaInput" class="form-label">Blog Content</label>
+            <textarea class="form-control" id="textareaInput" rows="5" name="text" required></textarea>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Update Blog</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
