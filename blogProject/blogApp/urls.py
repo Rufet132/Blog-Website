@@ -1,5 +1,6 @@
 from django.urls import path
 from . import views
+from .views import PostApiView
 from django.conf import settings
 
 app_name = "blogApp"
